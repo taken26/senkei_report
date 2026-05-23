@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{jsarticle}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+
+\title{応用線形代数 最終レポート}
+\date{令和6年7月26日}
+\author{
+  学籍番号: B263344 \\
+  氏名: 竹内悟志 \\
+  共同実験者: ハルジュノクリスティアン、斎藤悠太、たいが、高橋零
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{table}[h]
+\centering
+\caption{メンバーと担当内容}
+\begin{tabular}{|l|l|l|}
+\toprule
+学籍番号 & 氏名 & 担当 \\
+\midrule
+B2633 & 竹内悟志 & レポートプロトタイプ作成・固有値プログラムの改良 \\
+B2633 & ハルジュノクリスティアン   & 方程式プログラムの作成 ・ 全てのプログラムの基盤作成 \\
+B2633 & samurai30199   & 行列式プログラムの作成 ・ 本レポートの添削、改良 \\
+B2633 & taigaow   & 固有値プログラムの作成 ・ 本レポートの添削、改良\\
+B2633 & ozoi   & 本レポートの添削、改良\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\section{課題内容}
+\begin{enumerate}
+    \item 3次正方行列の行列式を求める。
+    \item 3次連立1次方程式の解を求める。
+    \item 3次正方行列の固有値、固有ベクトルを求める。
+    \item $n$次の場合の1.\~3. を求める。
+\end{enumerate}
+
+\section{開発環境}
+\begin{itemize}
+    \item OS: Windows11
+    \item 使用言語: Python 3.14.4, NumPy 1.26.4
+\end{itemize}
+
+\section{原理(計算方法)}
+\subsection{Python 3.11.7}
+Pythonコードをインタプリタで読み込み、バイトコードに変換してPVMで実行する。ガベージコレクタでメモリ管理を行い、多くの標準ライブラリやサードパーティライブラリを活用できる。Python 3.11.7は高速化と新機能が追加されたバージョンである。
+
+\subsection{NumPy 1.26.4}
+NumPy 1.26.4は、高性能な多次元配列（\texttt{ndarray}）を中心に、高速な数値計算を実現するためのライブラリである。ベクトル化演算による一括処理や異なる形状の配列間でのブロードキャスティングをサポートし、連続したメモリブロックによる効率的なメモリ管理を特徴とする。豊富な関数やモジュールを提供することで科学技術計算やデータ分析を効率的に行う。
+
+\begin{table}[h]
+\centering
+\caption{使用した関数}
+\begin{tabular}{ll}
+\toprule
+関数名 & 概要 \\
+\midrule
+\texttt{np.linalg.det} & 行列の行列式を計算する関数 \\
+\texttt{np.linalg.solve} & 連立1次方程式を解くための関数 \\
+\texttt{np.linalg.eig} & 行列の固有値と固有ベクトルを計算する関数 \\
+\texttt{np.random.randint} & 指定した範囲のランダムな整数を生成する関数 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+また、\texttt{astype}を用い、\texttt{measure\_time\_and\_accuracy}関数内で生成したランダムな行列と定数ベクトルを整数から実数に変換する。
+
+\subsection{行列式の計算}
+
+本セクションでは，正方行列の行列式を求めるために，ガウスの消去法に基づく手法を用いた．
+\begin{itemize}
+    \item \textbf{ガウス消去法による行列式計算}
+    \begin{itemize}
+        \item 行列を上三角行列へ変換することで行列式を求める．
+        \item 上三角行列の行列式は対角成分の積として計算できる．
+    \end{itemize}
+
+    \item \textbf{部分ピボット選択}
+    \begin{itemize}
+        \item 各列において絶対値が最大の要素をピボットとして選択する．
+        \item 行の入れ替えを行うことで数値誤差の増大を抑制する．
+        \item 行交換が行われた場合，行列式の符号が反転する．
+    \end{itemize}
+
+    \item \textbf{行基本変形の利用}
+    \begin{itemize}
+        \item 他の行の定数倍を引く操作により，下三角成分を0にする．
+        \item この操作は行列式の値を変化させない．
+    \end{itemize}
+
+    \item \textbf{特異行列の判定}
+    \begin{itemize}
+        \item ピボットが極めて小さい場合，行列式は0とみなす．
+        \item これは数値的に特異行列であることを意味する．
+    \end{itemize}
+
+    \item \textbf{データの読み込み}
+    \begin{itemize}
+        \item CSVファイルから行列データを読み込み，複数の行列に対して処理を行う．
+        \item 行列サイズ $n$ を取得し，結果とともに管理する．
+    \end{itemize}
+
+    \item \textbf{精度検証}
+    \begin{itemize}
+        \item NumPyの \texttt{np.linalg.det} による結果と比較する．
+        \item 自作アルゴリズムとの差の絶対値を誤差として評価する．
+    \end{itemize}
+\end{itemize}
+
+
+\subsection{一次連立方程式の解}
+本セクションでは，連立1次方程式の解法およびその評価を行うために，以下の手法を用いた．
+\begin{itemize}
+    \item \textbf{ガウスの消去法}
+    \begin{itemize}
+        \item 係数行列 $A$ と定数ベクトル $b$ から拡大係数行列 $[A|b]$ を構成する．
+        \item 行基本変形により下三角成分を消去し，上三角行列へ変換する．
+        \item 後退代入により未知数ベクトル $x$ を求める．
+    \end{itemize}
+
+    \item \textbf{部分ピボット選択}
+    \begin{itemize}
+        \item 各列において絶対値が最大の要素を選択し，行の入れ替えを行う．
+        \item 数値計算における不安定性や誤差の増大を抑制する．
+    \end{itemize}
+
+    \item \textbf{計算量}
+    \begin{itemize}
+        \item 本手法の計算量は $\mathcal{O}(n^3)$ である．
+        \item 行列のサイズが大きくなるにつれて計算時間が増加する．
+    \end{itemize}
+
+    \item \textbf{データの読み込み}
+    \begin{itemize}
+        \item CSVファイルから行列データを読み込み，正方行列であることを確認する．
+        \item 各行列に対して同一の処理を行うことで，複数のケースを比較可能とする．
+    \end{itemize}
+
+    \item \textbf{計算時間の測定}
+    \begin{itemize}
+        \item 同一の行列に対して複数回（100回）計算を実行する．
+        \item 平均値および標準偏差を用いて計算時間を評価する．
+    \end{itemize}
+
+    \item \textbf{精度評価}
+    \begin{itemize}
+        \item NumPyの \texttt{np.linalg.solve} による解を基準とする．
+        \item 最大絶対誤差，平均誤差，相対誤差を算出する．
+        \item 残差 $\|Ax-b\|$ を用いて解の妥当性を評価する．
+    \end{itemize}
+\end{itemize}
+
+\subsection{固有値・固有ベクトルの計算アルゴリズムと評価方法}
+
+本プログラムでは，正方行列の固有値および固有ベクトルを求めるために，QR法に基づく数値計算手法を用いた．
+
+\begin{itemize}
+    \item \textbf{ヘッセンベルグ化}
+    \begin{itemize}
+        \item 行列を上ヘッセンベルグ行列に変換する．
+        \item この変換により，後続の計算を効率化する．
+        \item ハウスホルダー変換を用いて実現する．
+    \end{itemize}
+
+    \item \textbf{QR法（シフト付き）}
+    \begin{itemize}
+        \item 行列をQR分解し，$A = QR$ と表す．
+        \item $RQ$ に更新する操作を繰り返すことで対角化に近づける．
+        \item ウィルキンソンシフトを用いることで収束を高速化する．
+    \end{itemize}
+
+    \item \textbf{デフレーション}
+    \begin{itemize}
+        \item 下三角成分が十分小さくなった場合，その要素を0とみなす．
+        \item 行列を小さな部分問題に分割し，計算効率を向上させる．
+    \end{itemize}
+
+    \item \textbf{固有値の取得}
+    \begin{itemize}
+        \item 反復計算後の行列は上三角行列に近い形となる．
+        \item 対角成分を固有値として取り出す．
+    \end{itemize}
+
+    \item \textbf{固有ベクトルの計算}
+    \begin{itemize}
+        \item 上三角行列に対して後退代入を行い固有ベクトルを求める．
+        \item その後，変換行列を用いて元の基底に戻す．
+        \item 各ベクトルは正規化を行う．
+    \end{itemize}
+
+    \item \textbf{計算量}
+    \begin{itemize}
+        \item 本手法の計算量はおおよそ $\mathcal{O}(n^3)$ である．
+    \end{itemize}
+
+    \item \textbf{計算時間の測定}
+    \begin{itemize}
+        \item 行列サイズに応じて試行回数を変更し，計算時間を測定する．
+        \item 大規模行列では計算負荷を考慮し試行回数を減らす．
+    \end{itemize}
+
+    \item \textbf{精度評価}
+    \begin{itemize}
+        \item NumPyの \texttt{np.linalg.eig} の結果と比較する．
+        \item 固有値について絶対誤差および相対誤差を算出する．
+        \item 残差 $\|Av - \lambda v\|$ を用いて固有ベクトルの精度を評価する．
+    \end{itemize}
+\end{itemize}
+
+以上の手法により，固有値および固有ベクトルの計算精度と計算効率の検証を行った．
+
+
+以上の手法により，行列式の計算結果の正確性を検証した．
+
+\newpage
+
+\section{課題の解答}
+%このレポートは先輩のやつを参考としているため、以下の結果の場所に今回私たちが実行した結果を張り付けてください。
+%ちなみに、今必要なのは「n*nの行列式の結果」「実行時間のグラフ」「精度のグラフ」です。
+%そしてそれについての考察もつけたいと考えているのですが、まずは結果を必要としています。
+
+
+
+%\subsection{3次正方行列の行列式}
+%教科書p.49問2 (1)の問題を使用し、作成したプログラムの検証を行った。以下の表\ref{tab:det3}にcsvファイルの出力結果を示す。結果は-6.0であり、問題の答えと一致した。
+
+%\begin{table}[h]
+%\centering
+%\caption{3次正方行列の計算結果}
+%\label{tab:det3}
+%\begin{tabular}{ccc}
+%\toprule
+%行列 & 計算時間 [s] & 計算結果 \\
+%\midrule
+%$\begin{bmatrix} 1.0 & 0.0 & 2.0 \\ 3.0 & 4.0 & 5.0 \\ 5.0 & 6.0 & 7.0 \end{bmatrix}$ & 0 & -6.0 \\
+%\bottomrule
+%\end{tabular}
+%\end{table}
+
+%今回、行列式を解くためにかかった時間は0[s]となっている。計算時間を格納している変数が float 型であり、小数点以下の有効桁数は6\~7桁である。そのため、8桁を超える値は正確に記録することができない。計算時間の0でない部分が有効桁数の範囲外にあったために0[s]になったと考えられる。また、実際にかかった計算時間は、$10^{-9}$秒以下であると考えられる。
+
+%\subsection{3次連立1次方程式}
+%3次連立1次方程式の解を求めた。教科書p.31問6(1)の問題で検証を行った。表\ref{tab:solve3}に出力結果を示す。教科書の解は、$x_{1}=-1$, $x_{2}=2$, $x_{3}=1$であり、計算結果と誤差がある。
+
+%\begin{table}[h]
+%\centering
+%\caption{3次連立1次方程式の計算結果}
+%\label{tab:solve3}
+%\begin{tabular}{ccc}
+%\toprule
+%行列 & 計算時間 [s] & 計算結果 \\
+%\midrule
+%$\begin{bmatrix} 1.0 & 0.0 & 2.0 \\ 3.0 & 4.0 & 5.0 \\ 5.0 & 6.0 & 7.0 \end{bmatrix}$ & 0 & 
+%\begin{tabular}{l}
+%$x_{1} = -0.99999999999999996$ \\
+%$x_{2} =  1.99999999999999998$ \\
+%$x_{3} =  0.9999999999999998$
+%\end{tabular} \\
+%\bottomrule
+%\end{tabular}
+%\end{table}
+
+%誤差の原因として、コンピュータの丸め誤差が考えられる。
+
+%\subsection{3次正方行列の固有値、固有ベクトル}
+%Pythonの拡張モジュールであるNumPyを用いて固有値、固有ベクトルを計算した。教科書p.135問4(2)の問題で検証した。表\ref{tab:eig3}に出力結果を示す。結果は固有値が1, 4, -2であり、固有ベクトルはそれぞれ、
+%\begin{itemize}
+    %\item $\lambda = 1$ のとき、 $v = k_{1} \begin{bmatrix} 1 & 0 & 0 \end{bmatrix}^T \quad (k_{1} \neq 0)$
+    %\item $\lambda = 4$ のとき、 $v = k_{2} \begin{bmatrix} 1 & -3 & 3 \end{bmatrix}^T \quad (k_{2} \neq 0)$
+    %\item $\lambda = -2$ のとき、 $v = k_{3} \begin{bmatrix} -5 & 3 & 3 \end{bmatrix}^T \quad (k_{3} \neq 0)$
+%\end{itemize}
+%と表すことができる。よって答えは一致する。
+
+%\begin{table}[h]
+%\centering
+%\caption{3次正方行列の固有値と固有ベクトル}
+%\label{tab:eig3}
+%\begin{tabular}{cp{5cm}l}
+%\toprule
+%行列 & 固有値 & 固有ベクトル \\
+%\midrule
+%$\begin{bmatrix} 1.0 & 0.0 & 2.0 \\ 3.0 & 4.0 & 5.0 \\ 5.0 & 6.0 & 7.0 \end{bmatrix}$ & 
+%[1.0, \newline 3.9999999999999996, \newline -2.000000000000001] & 
+%$\begin{bmatrix} 1.0 & -0.22941573387056194 & -0.7624928516630232 \\ 0.0 & 0.6882472016116853 & 0.4574957109978141 \\ 0.0 & -0.6882472016116854 & 0.45749571099781405 \end{bmatrix}$ \\
+%\bottomrule
+%\end{tabular}
+%\end{table}
+
+%\subsection{n次正方行列による計算精度について考察}
+%計算精度には浮動小数点型（float型）の問題点が関係してくる。浮動小数点型は、桁が有限なため、限界以上の桁を持つものは切り捨てる必要がある。その誤差を丸め誤差といえ、その誤差が反復的な計算をしていく上で重なって、正確な値を出力できなくなる。
+
+%\subsection{n次正方行列による計算時間の変化と考察}
+%今回のプログラムの計算量は $\mathcal{O}(n^{3})$ である。なお、次数はPCスペックの関係上、1\~500までとした。次の場合の行列式 (Determinant Time)、連立1次方程式の解 (Solve Time)、固有値と固有ベクトル (Eigen Time) のそれぞれを求めるのにかかった計算時間を以下の図\ref{fig:det}、図\ref{fig:solve}、図\ref{fig:eigen}に示す。
+
+%\begin{figure}[htbp]
+    %\centering
+    %%\includegraphics[width=0.7\textwidth]{gyouretu_zikan.png}
+    %\caption{$n$次正方行列の行列式の計算時間}
+    %\label{fig:gyouretu_zikan}
+%\end{figure}
+
+%\begin{figure}[htbp]
+    %\centering
+    %%\includegraphics[width=0.7\textwidth]{gyouretu_.png}
+    %\caption{$n$次正方行列の行列式の計算精度}
+    %\label{fig:gyouretu_seido}
+%\end{figure}
+
+
+
+%\begin{figure}[htbp]
+    %\centering
+    %\includegraphics[width=0.7\textwidth]{houteisiki_time.png}
+    %\caption{$n$次正方行列の方程式の計算時間}
+    %\label{fig:houteisiki_zikan}
+%\end{figure}
+
+%\begin{figure}[htbp]
+    %\centering
+    %\includegraphics[width=0.7\textwidth]{houteisiki_seido.png}
+    %\caption{$n$次正方行列の方程式の計算精度}
+    %\label{fig:houteisiki_seido}
+%\end{figure}
+
+
+%\begin{figure}[htbp]
+    %\centering
+    %%\includegraphics[width=0.7\textwidth]{gyouretu_zikan.png}
+    %\caption{$n$次正方行列の固有値の計算時間}
+    %\label{fig:koyuuti_zikan}
+%\end{figure}
+
+%\begin{figure}[htbp]
+    %\centering
+    %%\includegraphics[width=0.7\textwidth]{gyouretu_.png}
+    %\caption{$n$次正方行列の固有値の計算精度}
+    %\label{fig:koyuuti_seido}
+%\end{figure}
+
+\section{感想}
+PCのみで実験をすること、数学について実験を行うことがあまりなかったので新鮮で面白かった。また、普段手作業で計算している数学の問題を、プログラムで解くことについて考えることが難しいと感じた。今回はライブラリを用いて計算を行ったが、次数が増えていくとより複雑な計算になるので、1から計算プログラムを考えることの大変さを感じた。
+
+\end{document}
