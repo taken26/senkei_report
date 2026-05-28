@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.sjis) (TeX Live 2025) (preloaded format=platex 2025.5.1)  24 MAY 2026 00:45
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.sjis) (TeX Live 2025) (preloaded format=platex 2025.5.1)  28 MAY 2026 23:29
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -213,44 +213,43 @@ LaTeX Font Info:    Font shape `JY1/mc/m/n' will be
 LaTeX Font Info:    Font shape `JY1/mc/m/n' will be
 (Font)              scaled to size 4.805pt on input line 21.
 
-Overfull \hbox (14.92606pt too wide) in paragraph at lines 21--32
- [][][][] 
- []
-
-
 
 [1
 
 ]
+LaTeX Font Info:    Font shape `JT1/gt/m/n' will be
+(Font)              scaled to size 9.60999pt on input line 37.
+LaTeX Font Info:    Font shape `JY1/gt/m/n' will be
+(Font)              scaled to size 9.60999pt on input line 37.
 LaTeX Font Info:    Font shape `JT1/mc/m/n' will be
-(Font)              scaled to size 13.83836pt on input line 36.
+(Font)              scaled to size 13.83836pt on input line 37.
 LaTeX Font Info:    Font shape `JY1/mc/m/n' will be
-(Font)              scaled to size 13.83836pt on input line 36.
+(Font)              scaled to size 13.83836pt on input line 37.
 LaTeX Font Info:    Font shape `JT1/gt/m/n' will be
-(Font)              scaled to size 13.83836pt on input line 36.
+(Font)              scaled to size 13.83836pt on input line 37.
 LaTeX Font Info:    Font shape `JY1/gt/m/n' will be
-(Font)              scaled to size 13.83836pt on input line 36.
-LaTeX Font Info:    Font shape `JT1/gt/m/n' will be
-(Font)              scaled to size 11.53198pt on input line 51.
-LaTeX Font Info:    Font shape `JY1/gt/m/n' will be
-(Font)              scaled to size 11.53198pt on input line 51.
-LaTeX Font Info:    Font shape `JT1/gt/m/n' will be
-(Font)              scaled to size 9.60999pt on input line 55.
-LaTeX Font Info:    Font shape `JY1/gt/m/n' will be
-(Font)              scaled to size 9.60999pt on input line 55.
+(Font)              scaled to size 13.83836pt on input line 37.
+(out/senkei_report.toc)
+\tf@toc=\write3
+\openout3 = `senkei_report.toc'.
+
 
 
 [2
 
 ]
-LaTeX Font Info:    Font shape `JT1/mc/bx/n' in size <10> not available
-(Font)              Font shape `JT1/gt/m/n' tried instead on input line 78.
 LaTeX Font Info:    Font shape `JT1/gt/m/n' will be
-(Font)              scaled to size 9.60999pt on input line 78.
-LaTeX Font Info:    Font shape `JY1/mc/bx/n' in size <10> not available
-(Font)              Font shape `JY1/gt/m/n' tried instead on input line 78.
+(Font)              scaled to size 11.53198pt on input line 72.
 LaTeX Font Info:    Font shape `JY1/gt/m/n' will be
-(Font)              scaled to size 9.60999pt on input line 78.
+(Font)              scaled to size 11.53198pt on input line 72.
+LaTeX Font Info:    Font shape `JT1/mc/bx/n' in size <10> not available
+(Font)              Font shape `JT1/gt/m/n' tried instead on input line 76.
+LaTeX Font Info:    Font shape `JT1/gt/m/n' will be
+(Font)              scaled to size 9.60999pt on input line 76.
+LaTeX Font Info:    Font shape `JY1/mc/bx/n' in size <10> not available
+(Font)              Font shape `JY1/gt/m/n' tried instead on input line 76.
+LaTeX Font Info:    Font shape `JY1/gt/m/n' will be
+(Font)              scaled to size 9.60999pt on input line 76.
 
 
 [3]
@@ -258,21 +257,65 @@ LaTeX Font Info:    Font shape `JY1/gt/m/n' will be
 [4]
 
 [5]
+File: gyouretu_time.png Graphic file (type bmp)
+<gyouretu_time.png>
+File: gyouretu_seido.png Graphic file (type bmp)
+<gyouretu_seido.png>
+File: gyouretu_cpu.png Graphic file (type bmp)
+<gyouretu_cpu.png>
 
-[6] (out/senkei_report.aux)
+
+[6]
+
+[7]
+LaTeX Font Info:    Font shape `JT1/mc/m/n' will be
+(Font)              scaled to size 6.72699pt on input line 279.
+LaTeX Font Info:    Font shape `JT1/mc/m/n' will be
+(Font)              scaled to size 4.805pt on input line 279.
+
+
+[8]
+
+LaTeX Warning: Reference `fig:houteiski_cpu' on page 9 undefined on input line 295.
+
+File: houteisiki_time.png Graphic file (type bmp)
+<houteisiki_time.png>
+File: houteisiki_seido.png Graphic file (type bmp)
+<houteisiki_seido.png>
+File: houteisiki_cpu.png Graphic file (type bmp)
+<houteisiki_cpu.png>
+
+
+[9]
+
+[10]
+
+[11]
+File: koyuuti_time.png Graphic file (type bmp)
+<koyuuti_time.png>
+File: koyuuti_seido.png Graphic file (type bmp)
+<koyuuti_seido.png>
+
+
+[12]
+
+[13] (out/senkei_report.aux)
  ***********
 pLaTeX2e <2023-02-14>+1, based on
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-04-14>
  ***********
+
+LaTeX Warning: There were undefined references.
+
  ) 
 Here is how much of TeX's memory you used:
- 2453 strings out of 471718
- 34528 string characters out of 5523280
- 428031 words of memory out of 5000000
- 29164 multiletter control sequences out of 15000+600000
- 642166 words of font info for 112 fonts, out of 8000000 for 9000
+ 2541 strings out of 471718
+ 36510 string characters out of 5523280
+ 426031 words of memory out of 5000000
+ 29227 multiletter control sequences out of 15000+600000
+ 644095 words of font info for 120 fonts, out of 8000000 for 9000
  41 hyphenation exceptions out of 8191
- 57i,8n,65p,440b,323s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,10n,65p,1349b,379s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on out/senkei_report.dvi (6 pages, 12192 bytes).
+Output written on out/senkei_report.dvi (13 pages, 34532 bytes).

@@ -93,18 +93,62 @@ INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm
 INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5.tfm
 OUTPUT out/senkei_report.dvi
+INPUT c:/texlive/2025/texmf-dist/fonts/tfm/ptex-fonts/standard/tgoth10.tfm
+INPUT c:/texlive/2025/texmf-dist/fonts/tfm/ptex-fonts/jis/jisg.tfm
+INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmss10.tfm
 INPUT c:/texlive/2025/texmf-dist/fonts/tfm/ptex-fonts/standard/tmin10.tfm
 INPUT c:/texlive/2025/texmf-dist/fonts/tfm/ptex-fonts/jis/jis.tfm
 INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmr12.tfm
 INPUT c:/texlive/2025/texmf-dist/fonts/tfm/ptex-fonts/standard/tgoth10.tfm
 INPUT c:/texlive/2025/texmf-dist/fonts/tfm/ptex-fonts/jis/jisg.tfm
 INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmss12.tfm
-INPUT c:/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm
+INPUT out/senkei_report.toc
+INPUT out/senkei_report.toc
+INPUT out/senkei_report.toc
+OUTPUT out/senkei_report.toc
 INPUT c:/texlive/2025/texmf-dist/fonts/tfm/ptex-fonts/standard/tgoth10.tfm
 INPUT c:/texlive/2025/texmf-dist/fonts/tfm/ptex-fonts/jis/jisg.tfm
 INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmss12.tfm
-INPUT c:/texlive/2025/texmf-dist/fonts/tfm/ptex-fonts/standard/tgoth10.tfm
-INPUT c:/texlive/2025/texmf-dist/fonts/tfm/ptex-fonts/jis/jisg.tfm
-INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmtt10.tfm
+INPUT c:/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm
 INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm
+INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmtt10.tfm
+INPUT ./gyouretu_time.png
+INPUT ./gyouretu_time.png
+INPUT ./gyouretu_time.png
+INPUT extractbb -B cropbox -O gyouretu_time.png
+INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmmi9.tfm
+INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmsy9.tfm
+INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex9.tfm
+INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
+INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
+INPUT ./gyouretu_seido.png
+INPUT ./gyouretu_seido.png
+INPUT ./gyouretu_seido.png
+INPUT extractbb -B cropbox -O gyouretu_seido.png
+INPUT ./gyouretu_cpu.png
+INPUT ./gyouretu_cpu.png
+INPUT ./gyouretu_cpu.png
+INPUT extractbb -B cropbox -O gyouretu_cpu.png
+INPUT c:/texlive/2025/texmf-dist/fonts/tfm/ptex-fonts/standard/tmin10.tfm
+INPUT c:/texlive/2025/texmf-dist/fonts/tfm/ptex-fonts/standard/tmin10.tfm
+INPUT ./houteisiki_time.png
+INPUT ./houteisiki_time.png
+INPUT ./houteisiki_time.png
+INPUT extractbb -B cropbox -O houteisiki_time.png
+INPUT ./houteisiki_seido.png
+INPUT ./houteisiki_seido.png
+INPUT ./houteisiki_seido.png
+INPUT extractbb -B cropbox -O houteisiki_seido.png
+INPUT ./houteisiki_cpu.png
+INPUT ./houteisiki_cpu.png
+INPUT ./houteisiki_cpu.png
+INPUT extractbb -B cropbox -O houteisiki_cpu.png
+INPUT ./koyuuti_time.png
+INPUT ./koyuuti_time.png
+INPUT ./koyuuti_time.png
+INPUT extractbb -B cropbox -O koyuuti_time.png
+INPUT ./koyuuti_seido.png
+INPUT ./koyuuti_seido.png
+INPUT ./koyuuti_seido.png
+INPUT extractbb -B cropbox -O koyuuti_seido.png
 INPUT out/senkei_report.aux
